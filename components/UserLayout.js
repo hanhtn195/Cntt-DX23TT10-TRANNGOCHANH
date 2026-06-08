@@ -4,10 +4,13 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
+import SettingsToggle from './SettingsToggle'
+import { useAppSettings } from '@/contexts/AppSettingsContext'
 
 export default function UserLayout({ children }) {
   const router = useRouter()
   const pathname = usePathname()
+  const { t } = useAppSettings()
 
   const [profile, setProfile] = useState(null)
   const [checking, setChecking] = useState(true)
@@ -77,7 +80,7 @@ export default function UserLayout({ children }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#eef4ff]">
+    <div className="min-h-screen app-bg">
       <div className="fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute -top-28 -left-24 w-96 h-96 bg-blue-300/40 rounded-full blur-3xl" />
         <div className="absolute top-40 right-0 w-96 h-96 bg-cyan-300/40 rounded-full blur-3xl" />
@@ -93,10 +96,10 @@ export default function UserLayout({ children }) {
 
             <div>
               <h1 className="text-xl font-bold leading-tight">
-                Kho thiết bị CNTT
+                {t('warehouseTitle')}
               </h1>
               <p className="text-xs text-blue-100">
-                Đại học Trà Vinh
+                {t('university')}
               </p>
             </div>
           </Link>
@@ -106,50 +109,66 @@ export default function UserLayout({ children }) {
               href="/user-dashboard"
               className={`px-4 py-2 rounded-xl transition ${activeClass('/user-dashboard')}`}
             >
-              Trang chủ
+              {t('home')}
             </Link>
 
             <Link
               href="/user-devices"
               className={`px-4 py-2 rounded-xl transition ${activeClass('/user-devices')}`}
             >
-              Xem thiết bị
+              {t('devices')}
+            </Link>
+
+            <Link
+              href="/map"
+              className={`px-4 py-2 rounded-xl transition ${activeClass('/map')}`}
+            >
+              {t('map')}
             </Link>
 
             <Link
               href="/user-borrow"
               className={`px-4 py-2 rounded-xl transition ${activeClass('/user-borrow')}`}
             >
-              Mượn thiết bị
+              {t('borrow')}
             </Link>
 
             <Link
               href="/user-requests"
               className={`px-4 py-2 rounded-xl transition ${activeClass('/user-requests')}`}
             >
-              Lịch sử
+              {t('history')}
             </Link>
           </nav>
 
           <div className="flex items-center gap-3">
-            <div className="hidden lg:block text-right">
+            <Link href="/profile" className="hidden lg:block text-right">
               <p className="text-sm font-semibold">
                 {profile?.full_name}
               </p>
               <p className="text-xs text-blue-200">
                 {profile?.roles?.role_name}
               </p>
-            </div>
+            </Link>
 
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-bold shadow">
-              {profile?.full_name?.charAt(0)?.toUpperCase() || 'U'}
-            </div>
+            <Link href="/profile" className="w-11 h-11 overflow-hidden rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-bold shadow">
+              {profile?.avatar_url ? (
+                <img
+                  src={profile.avatar_url}
+                  alt="Avatar"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                profile?.full_name?.charAt(0)?.toUpperCase() || 'U'
+              )}
+            </Link>
 
+            <SettingsToggle />
             <button
               onClick={handleLogout}
               className="bg-red-600 px-4 py-2 rounded-xl hover:bg-red-700 shadow-lg shadow-red-900/20"
             >
-              Đăng xuất
+              {t('logout')}
             </button>
           </div>
         </div>
@@ -159,28 +178,35 @@ export default function UserLayout({ children }) {
             href="/user-dashboard"
             className={`flex-1 text-center px-4 py-2 rounded-xl transition ${activeClass('/user-dashboard')}`}
           >
-            Trang chủ
+            {t('home')}
           </Link>
 
           <Link
             href="/user-devices"
             className={`flex-1 text-center px-4 py-2 rounded-xl transition ${activeClass('/user-devices')}`}
           >
-            Thiết bị
+            {t('devices')}
+          </Link>
+
+          <Link
+            href="/map"
+            className={`flex-1 text-center px-4 py-2 rounded-xl transition ${activeClass('/map')}`}
+          >
+            {t('map')}
           </Link>
 
           <Link
             href="/user-borrow"
             className={`flex-1 text-center px-4 py-2 rounded-xl transition ${activeClass('/user-borrow')}`}
           >
-            Mượn
+            {t('borrow')}
           </Link>
 
           <Link
             href="/user-requests"
             className={`flex-1 text-center px-4 py-2 rounded-xl transition ${activeClass('/user-requests')}`}
           >
-            Lịch sử
+            {t('history')}
           </Link>
         </div>
       </header>
@@ -188,8 +214,8 @@ export default function UserLayout({ children }) {
       <main className="max-w-7xl mx-auto px-6 py-8">
         <div className="bg-white/80 backdrop-blur rounded-3xl shadow-sm border border-white p-5 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <p className="text-gray-500 text-sm">
-              Xin chào,
+            <p className="app-muted text-sm">
+              {t('hello')},
             </p>
 
             <h2 className="text-2xl font-black text-slate-900">
@@ -199,20 +225,14 @@ export default function UserLayout({ children }) {
 
           <div className="flex items-center gap-3">
             <div className="bg-blue-50 text-blue-700 px-4 py-3 rounded-2xl">
-              <p className="text-xs text-blue-500">
-                Vai trò
-              </p>
-
+              <p className="text-xs text-blue-500">{t('role')}</p>
               <p className="font-bold">
                 {profile?.roles?.role_name}
               </p>
             </div>
 
             <div className="bg-green-50 text-green-700 px-4 py-3 rounded-2xl">
-              <p className="text-xs text-green-500">
-                Trạng thái
-              </p>
-
+              <p className="text-xs text-green-500">{t('status')}</p>
               <p className="font-bold">
                 {profile?.status}
               </p>

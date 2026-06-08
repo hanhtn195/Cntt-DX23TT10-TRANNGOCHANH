@@ -1,12 +1,16 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Sidebar from './Sidebar'
+import SettingsToggle from './SettingsToggle'
+import { useAppSettings } from '@/contexts/AppSettingsContext'
 import { supabase } from '@/lib/supabaseClient'
 
 export default function AdminLayout({ children }) {
   const router = useRouter()
+  const { t } = useAppSettings()
   const [profile, setProfile] = useState(null)
   const [checking, setChecking] = useState(true)
 
@@ -75,32 +79,41 @@ export default function AdminLayout({ children }) {
         <header className="h-20 bg-white/90 backdrop-blur border-b px-8 flex items-center justify-between sticky top-0 z-10">
           <div>
             <h1 className="text-xl font-bold text-gray-900">
-              Trang quản trị kho thiết bị
+              {t('adminPortal')}
             </h1>
             <p className="text-sm text-gray-500">
-              Chỉ tài khoản Admin mới được truy cập
+              {t('adminOnly')}
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="text-right">
+            <Link href="/profile" className="text-right">
               <p className="font-semibold text-gray-900">
                 {profile?.full_name || 'Admin'}
               </p>
               <p className="text-sm text-blue-600 font-medium">
                 {profile?.roles?.role_name || 'Admin'}
               </p>
-            </div>
+            </Link>
 
-            <div className="w-11 h-11 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold">
-              {profile?.full_name?.charAt(0)?.toUpperCase() || 'A'}
-            </div>
+            <SettingsToggle />
+            <Link href="/profile" className="w-11 h-11 overflow-hidden rounded-full bg-blue-700 text-white flex items-center justify-center font-bold">
+              {profile?.avatar_url ? (
+                <img
+                  src={profile.avatar_url}
+                  alt="Avatar"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                profile?.full_name?.charAt(0)?.toUpperCase() || 'A'
+              )}
+            </Link>
 
             <button
               onClick={handleLogout}
               className="bg-red-600 text-white px-4 py-2 rounded-xl hover:bg-red-700"
             >
-              Đăng xuất
+              {t('logout')}
             </button>
           </div>
         </header>

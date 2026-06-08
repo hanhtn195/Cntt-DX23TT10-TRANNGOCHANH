@@ -1,8 +1,12 @@
 ﻿import Link from 'next/link'
+import SettingsToggle from '@/components/SettingsToggle'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
+    <main className="relative min-h-screen bg-slate-950 text-white">
+      <div className="absolute right-6 top-6 z-10">
+        <SettingsToggle />
+      </div>
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/tvu-campus.jpg')] bg-cover bg-center opacity-30" />
         <div className="relative z-10 mx-auto max-w-6xl px-6 py-24">

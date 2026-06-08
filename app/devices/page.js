@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabaseClient'
+import { uploadFileToBucket } from '@/lib/uploadFile'
 import AdminLayout from '@/components/AdminLayout'
 
 export default function DevicesPage() {
@@ -9,6 +10,7 @@ export default function DevicesPage() {
   const [categories, setCategories] = useState([])
   const [rooms, setRooms] = useState([])
   const [editingId, setEditingId] = useState(null)
+  const [deviceImageFile, setDeviceImageFile] = useState(null)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
 
@@ -22,7 +24,8 @@ export default function DevicesPage() {
     status: 'Còn sử dụng',
     price: '',
     purchase_date: '',
-    description: ''
+    description: '',
+    image_url: ''
   })
 
   useEffect(() => {
@@ -72,6 +75,12 @@ export default function DevicesPage() {
   async function handleSubmit(e) {
     e.preventDefault()
 
+    let imageUrl = form.image_url || ''
+
+    if (deviceImageFile) {
+      imageUrl = await uploadFileToBucket('device-images', deviceImageFile, 'devices')
+    }
+
     const deviceData = {
       device_code: form.device_code,
       device_name: form.device_name,
@@ -82,7 +91,8 @@ export default function DevicesPage() {
       status: form.status,
       price: Number(form.price || 0),
       purchase_date: form.purchase_date || null,
-      description: form.description
+      description: form.description,
+      image_url: imageUrl
     }
 
     let error = null
@@ -117,9 +127,11 @@ export default function DevicesPage() {
       status: 'Còn sử dụng',
       price: '',
       purchase_date: '',
-      description: ''
+      description: '',
+      image_url: ''
     })
 
+    setDeviceImageFile(null)
     setEditingId(null)
     loadDevices()
   }
@@ -137,7 +149,8 @@ export default function DevicesPage() {
       status: item.status || 'Còn sử dụng',
       price: item.price || '',
       purchase_date: item.purchase_date || '',
-      description: item.description || ''
+      description: item.description || '',
+      image_url: item.image_url || ''
     })
 
     window.scrollTo({
@@ -148,6 +161,7 @@ export default function DevicesPage() {
 
   function handleCancelEdit() {
     setEditingId(null)
+    setDeviceImageFile(null)
 
     setForm({
       device_code: '',
@@ -159,7 +173,8 @@ export default function DevicesPage() {
       status: 'Còn sử dụng',
       price: '',
       purchase_date: '',
-      description: ''
+      description: '',
+      image_url: ''
     })
   }
 
@@ -303,6 +318,56 @@ export default function DevicesPage() {
           />
         </div>
 
+        <div className="mt-4">
+          <label className="mb-2 block text-sm font-semibold text-slate-700">Hình ảnh thiết bị</label>
+          <div className="mb-3 rounded-3xl border border-slate-200 bg-slate-50 p-4">
+            {deviceImageFile ? (
+              <img
+                src={URL.createObjectURL(deviceImageFile)}
+                alt="Ảnh thiết bị"
+                className="h-48 w-full rounded-3xl object-cover"
+              />
+            ) : form.image_url ? (
+              <img
+                src={form.image_url}
+                alt="Ảnh thiết bị"
+                className="h-48 w-full rounded-3xl object-cover"
+              />
+            ) : (
+              <div className="flex h-48 items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white text-slate-400">
+                <div className="text-center">
+                  <div className="text-4xl">🖼️</div>
+                  <p className="mt-2 font-semibold">Chưa có ảnh</p>
+                </div>
+              </div>
+            )}
+          </div>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setDeviceImageFile(e.target.files?.[0] || null)}
+            className="w-full border border-gray-300 rounded-2xl px-4 py-3"
+          />
+          <p className="mt-3 text-sm text-slate-500">
+            Chọn ảnh thực tế của thiết bị. Khi sửa thiết bị, chọn ảnh mới để thay ảnh cũ.
+          </p>
+          {form.image_url && (
+            <button
+              type="button"
+              onClick={() => {
+                setForm({
+                  ...form,
+                  image_url: ''
+                })
+                setDeviceImageFile(null)
+              }}
+              className="mt-3 bg-red-50 text-red-700 px-4 py-2 rounded-xl font-bold"
+            >
+              Xóa ảnh hiện tại
+            </button>
+          )}
+        </div>
+
         <textarea
           className="border rounded-lg px-4 py-3 mt-4 w-full"
           name="description"
@@ -359,6 +424,7 @@ export default function DevicesPage() {
           <thead className="bg-gray-100">
             <tr>
               <th className="border p-3 text-left">Mã</th>
+              <th className="border p-3 text-left">Ảnh</th>
               <th className="border p-3 text-left">Tên thiết bị</th>
               <th className="border p-3 text-left">Danh mục</th>
               <th className="border p-3 text-left">Phòng/Kho</th>
@@ -372,6 +438,13 @@ export default function DevicesPage() {
             {filteredDevices.map((item) => (
               <tr key={item.id}>
                 <td className="border p-3">{item.device_code}</td>
+                <td className="border p-3">
+                  {item.image_url ? (
+                    <img src={item.image_url} alt="Ảnh thiết bị" className="h-16 w-16 rounded-xl object-cover" />
+                  ) : (
+                    '📦'
+                  )}
+                </td>
                 <td className="border p-3">{item.device_name}</td>
                 <td className="border p-3">
                   {item.categories?.category_name || 'Chưa có'}
@@ -405,7 +478,7 @@ export default function DevicesPage() {
 
             {filteredDevices.length === 0 && (
               <tr>
-                <td className="border p-3 text-center text-gray-500" colSpan="7">
+                <td className="border p-3 text-center text-gray-500" colSpan="8">
                   Chưa có thiết bị nào
                 </td>
               </tr>

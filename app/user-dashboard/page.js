@@ -242,8 +242,8 @@ export default function UserDashboardPage() {
 
           <div className="mt-8 bg-white/10 rounded-3xl p-5 relative">
             <p className="text-blue-100 text-sm">
-              Người dùng thường chỉ có quyền xem và gửi yêu cầu.
-              Các thao tác thêm, sửa, xóa thuộc quyền Admin.
+              
+              Thân Gửi Kho Thiết Bị CNTT Đại Học Trà Vinh, chúng tôi rất vui mừng được chào đón bạn đến với hệ thống quản lý kho thiết bị của chúng tôi. Đây là nơi bạn có thể dễ dàng tra cứu thông tin về các thiết bị, kiểm tra tình trạng và gửi yêu cầu mượn thiết bị khi cần thiết. Chúng tôi hy vọng rằng hệ thống này sẽ giúp bạn tiết kiệm thời gian và nâng cao hiệu quả trong việc sử dụng các thiết bị CNTT tại trường. Nếu bạn có bất kỳ câu hỏi hoặc cần hỗ trợ, đừng ngần ngại liên hệ với chúng tôi. Chúc bạn có trải nghiệm tuyệt vời khi sử dụng hệ thống!
             </p>
           </div>
         </div>

@@ -138,3 +138,123 @@ button {
   animation: bounceSlow 4s ease-in-out infinite;
 }
 
+:root {
+  --app-bg: #eef4ff;
+  --app-surface: #ffffff;
+  --app-surface-soft: #f8fbff;
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --app-border: #dbe3ef;
+  --app-primary: #2563eb;
+  --app-header: #13213f;
+}
+
+html[data-theme='dark'] {
+  --app-bg: #0f172a;
+  --app-surface: #1e293b;
+  --app-surface-soft: #263449;
+  --app-text: #e5eefc;
+  --app-muted: #a8b4c7;
+  --app-border: #334155;
+  --app-primary: #38bdf8;
+  --app-header: #0b1120;
+}
+
+body {
+  background: var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+
+.app-bg {
+  background:
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(34, 211, 238, 0.14), transparent 28%),
+    var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+
+.app-surface,
+.app-surface-solid {
+  background: var(--app-surface) !important;
+  color: var(--app-text) !important;
+  border: 1px solid var(--app-border) !important;
+}
+
+.app-muted {
+  color: var(--app-muted) !important;
+}
+
+.app-header {
+  background: var(--app-header) !important;
+}
+
+.app-input {
+  background: var(--app-surface-soft) !important;
+  color: var(--app-text) !important;
+  border: 1px solid var(--app-border) !important;
+}
+
+.app-input::placeholder {
+  color: var(--app-muted) !important;
+}
+
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-white\/90,
+html[data-theme='dark'] .bg-white\/95,
+html[data-theme='dark'] .bg-white\/80 {
+  background-color: var(--app-surface) !important;
+  color: var(--app-text) !important;
+}
+
+html[data-theme='dark'] .bg-slate-100,
+html[data-theme='dark'] .bg-slate-50,
+html[data-theme='dark'] .bg-gray-50,
+html[data-theme='dark'] .bg-gray-100 {
+  background-color: var(--app-surface-soft) !important;
+  color: var(--app-text) !important;
+}
+
+html[data-theme='dark'] .text-slate-900,
+html[data-theme='dark'] .text-gray-900,
+html[data-theme='dark'] .text-slate-800,
+html[data-theme='dark'] .text-gray-800 {
+  color: var(--app-text) !important;
+}
+
+html[data-theme='dark'] .text-gray-500,
+html[data-theme='dark'] .text-gray-400,
+html[data-theme='dark'] .text-slate-400,
+html[data-theme='dark'] .text-slate-500 {
+  color: var(--app-muted) !important;
+}
+
+html[data-theme='dark'] .border,
+html[data-theme='dark'] .border-gray-100,
+html[data-theme='dark'] .border-gray-200,
+html[data-theme='dark'] .border-slate-100 {
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  background-color: var(--app-surface-soft) !important;
+  color: var(--app-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: var(--app-muted) !important;
+}
+
+html[data-theme='dark'] table {
+  background-color: var(--app-surface) !important;
+  color: var(--app-text) !important;
+}
+
+html[data-theme='dark'] thead,
+html[data-theme='dark'] .bg-slate-100 {
+  background-color: #263449 !important;
+}
+
